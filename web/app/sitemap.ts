@@ -83,6 +83,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/track", priority: 0.5, changeFrequency: "monthly" },
     // Wholesalers and suppliers, a different and much smaller audience.
     { path: "/partners", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/delivery", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/refund", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map(

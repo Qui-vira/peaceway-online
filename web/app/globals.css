@@ -2191,3 +2191,9 @@ button:not(:disabled):not([aria-disabled="true"]),
     transform: none !important;
   }
 }
+
+/* Floating WhatsApp + Call (components/app/contact-fab.tsx): above the mobile bottom nav,
+   lower on desktop where there is no bottom nav. */
+@media (min-width: 768px) {
+  .pw-contact-fab { bottom: 24px !important; }
+}
