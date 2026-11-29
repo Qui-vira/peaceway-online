@@ -436,7 +436,7 @@ async def checklist_sunday_prep() -> None:
     log.info("sunday_prep_sent", pas=len(pa_ids), sent=sent)
 
 
-async def check_online_payments() -> None:
+async def check_online_payments(bot=None) -> None:
     """Every 3 min: confirm website orders paid online whose customer never came back.
 
     Asks the bigquivdigitals.com status route about each unpaid "Pay online" order from
@@ -472,10 +472,12 @@ async def check_online_payments() -> None:
                 confirmed.append((order.id, amount, blocked))
     if not confirmed:
         return
-    bot = build_bot()
+    own_bot = bot is None
+    bot = bot or build_bot()
     try:
         for order_id, amount, blocked in confirmed:
             await alert_online_payment_confirmed(bot, order_id, amount, blocked)
     finally:
-        await bot.session.close()
+        if own_bot:
+            await bot.session.close()
     log.info("online_payments_confirmed", count=len(confirmed))

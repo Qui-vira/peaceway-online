@@ -48,6 +48,26 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
+/**
+ * Phone photos of receipts are often 4-8 MB. Shrink large images to 1600 px JPEG before
+ * upload so they pass the site's proxy quickly on a mobile connection. PDFs go as they are.
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size < 1_500_000) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.85));
+    return blob ? new File([blob], "receipt.jpg", { type: "image/jpeg" }) : file;
+  } catch {
+    return file;
+  }
+}
+
 function OrderPageContent() {
   const params = useParams();
   const search = useSearchParams();
@@ -119,8 +139,9 @@ function OrderPageContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [returnedFromPay, state]);
 
-  async function sendProof(file: File) {
+  async function sendProof(original: File) {
     setProofError("");
+    const file = await shrinkImage(original);
     if (file.size > 6 * 1024 * 1024) {
       setProofError("The file must be under 6 MB. A screenshot works.");
       return;
