@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const description = p.description
     ? summarise(p.description)
     : summarise(
-        `${name}${facts ? ` (${facts})` : ""} from Peaceway Pharmacy, a licensed Nigerian pharmacy. ` +
+        `${name}${facts ? ` (${facts})` : ""} from Peaceway Pharmacy, an online pharmacy in Lagos. ` +
           `${p.requires_prescription ? "Prescription required. " : ""}` +
           `NAFDAC-registered medicine, dispensed after pharmacist review.`
       );

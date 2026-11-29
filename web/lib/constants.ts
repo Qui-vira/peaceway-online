@@ -24,9 +24,9 @@ export const siteConfig = {
    * delivery is how it arrives, and belongs on the product and checkout pages
    * rather than in the title tag.
    */
-  title: "Peaceway Online | Licensed Online Pharmacy in Nigeria",
+  title: "Peaceway Online | Online Pharmacy in Lagos",
   description:
-    "A licensed Nigerian pharmacy online. Every order is reviewed by a registered pharmacist. NAFDAC-registered medicine from traceable suppliers, with clear pricing.",
+    "Peaceway Pharmacy online, in Lagos. Every order is reviewed by a registered pharmacist. NAFDAC-registered medicine from traceable suppliers, with clear pricing.",
   telegramBotUrl: "https://t.me/Peacewayonline_bot",
   telegramChannelUrl: "https://t.me/peacewayonline",
   instagramUrl: "https://www.instagram.com/peacewayonline?igsh=MXdiZXZ3ajM2Zng5&utm_source=qr",
@@ -79,7 +79,7 @@ export const compliance = {
   /** Statutory declaration. Wording tracks the regulation, not the brand. */
   prescriptionDeclaration:
     "Prescription-only medicines are dispensed solely on presentation of a valid " +
-    "prescription issued by a licensed healthcare provider in Nigeria. " +
+    "prescription issued by a registered healthcare provider in Nigeria. " +
     "Prescriptions are reviewed by our Superintendent Pharmacist before any " +
     "medicine is dispensed.",
   /**
@@ -125,8 +125,8 @@ export const sectionActions = {
 
 export const sectionCopy = {
   hero: {
-    eyebrow: "Peaceway Online · Licensed pharmacy · Nigeria",
-    title: "A licensed pharmacy, online.",
+    eyebrow: "Peaceway Online · Online pharmacy · Lagos",
+    title: "Your online pharmacy in Lagos.",
     description:
       "Every order is reviewed by a registered pharmacist before it is dispensed."
   },
@@ -140,7 +140,7 @@ export const sectionCopy = {
     eyebrow: "Section 03 · What We Do",
     title: "Dispensing, with a pharmacist on every order.",
     description:
-      "Stock is verified, prescriptions are reviewed, and the medicine is traceable to a licensed supplier."
+      "Stock is verified, prescriptions are reviewed, and the medicine is traceable to a registered supplier."
   },
   trust: {
     eyebrow: "Section 04 · Why Trust Us",
@@ -162,9 +162,9 @@ export const sectionCopy = {
   },
   sourcing: {
     eyebrow: "Section 07 · Sourcing",
-    title: "Traceable to a licensed supplier.",
+    title: "Traceable to a registered supplier.",
     description:
-      "Stock is bought through licensed distribution channels. NAFDAC registration is checked before an item is listed."
+      "Stock is bought through registered distribution channels. NAFDAC registration is checked before an item is listed."
   },
   community: {
     eyebrow: "Section 08 · Community",
@@ -194,7 +194,7 @@ export const serviceCards = [
   },
   {
     title: "Traceable sourcing",
-    text: "Stock is bought through licensed distribution channels, not open markets."
+    text: "Stock is bought through registered distribution channels, not open markets."
   },
   {
     title: "Clear pricing",

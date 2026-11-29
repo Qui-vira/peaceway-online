@@ -9,12 +9,13 @@ import { siteConfig } from "@/lib/constants";
  *
  * Two problems with that line. It fixed the business to one city in the largest
  * type on the site, and "is now online" sells the channel - being on the
- * internet - when what is actually being sold is that a licensed pharmacist
+ * internet - when what is actually being sold is that a registered pharmacist
  * stands behind the order. The channel is not the product.
  */
-const HEADLINE_LINES = ["A LICENSED", "PHARMACY,", "ONLINE"];
+// Owner, 29 Nov 2026: never "licensed" until the licence number exists.
+const HEADLINE_LINES = ["YOUR ONLINE", "PHARMACY", "IN LAGOS"];
 const HEADLINE = HEADLINE_LINES.join("\n");
-const HEADLINE_LABEL = "A licensed pharmacy, online";
+const HEADLINE_LABEL = "Your online pharmacy in Lagos";
 const SUBHEAD =
   "Every order is reviewed by a registered pharmacist before it is dispensed.";
 const TYPE_MS = 35; // per-character cadence
