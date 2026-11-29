@@ -68,9 +68,9 @@ export const compliance = {
   pharmacyLicenceNumber: null as string | null,
   /** TODO: set to the EPSP registration number once issued. */
   epspRegistrationNumber: null as string | null,
-  /** TODO: set to the Superintendent Pharmacist's name and PCN licence number. */
-  superintendentPharmacistName: null as string | null,
-  superintendentPharmacistPcnNumber: null as string | null,
+  /** Superintendent Pharmacist, name and PCN number given by the owner 29 Nov 2026. */
+  superintendentPharmacistName: "Pharm. Kehinde-David Oluwafemi Sunday" as string | null,
+  superintendentPharmacistPcnNumber: "007545" as string | null,
   /**
    * TODO: flip to true ONLY when the licence is issued and the PCN has
    * authorised display of its logo. Until then the logo is not rendered.

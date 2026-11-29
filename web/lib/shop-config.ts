@@ -25,8 +25,8 @@ export const shopConfig = {
   whatsappMessage: "Hello Peaceway, I want to order",
 
   /**
-   * TODO(pharmacy to confirm): real opening hours. Placeholder set 29 Nov 2026, not yet
-   * confirmed by the shop.
+   * Opening hours, confirmed by the owner 29 Nov 2026 (phones, bank accounts and the
+   * Flutterwave route confirmed the same day).
    */
   openingHours: "Mon to Sat, 8 am to 9 pm",
 
