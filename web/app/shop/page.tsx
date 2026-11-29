@@ -11,6 +11,17 @@ import { Spinner, EmptyState, LoadFailed, SectionLabel } from "@/components/app/
 import { ProductCard } from "@/components/app/product-card";
 import { StaggerItem, StaggerList } from "@/components/app/motion";
 import { usePageTitle } from "@/components/app/page-title";
+import { whatsappLink } from "@/lib/shop-config";
+
+/**
+ * The grid shows only what can be bought right now: priced AND in stock. "Price on request"
+ * and out-of-stock items stay listed (their product pages still open) but are reachable
+ * through "Request a medicine" instead of crowding the shelf with things nobody can add to
+ * a cart. Prices and stock themselves are untouched: the pharmacy sets those.
+ */
+function buyable(p: Product): boolean {
+  return Boolean(p.selling_price) && p.is_in_stock;
+}
 
 // "failed" is not an empty catalogue. Rendering "No medicines found" because
 // the backend was unreachable tells a customer this pharmacy has no stock -
@@ -148,21 +159,25 @@ function ShopPageContent() {
           <LoadFailed what="the catalogue" onRetry={load} />
         )}
 
-        {state.kind === "ready" && state.products.length === 0 && (
+        {state.kind === "ready" && (
+          <RequestBanner hidden={state.products.length - state.products.filter(buyable).length} searching={Boolean(q)} query={q} />
+        )}
+
+        {state.kind === "ready" && state.products.filter(buyable).length === 0 && (
           <EmptyState
             icon={<Search className="h-6 w-6" />}
-            title="No medicines found"
-            message="Try a different search term or browse a different category."
+            title="Nothing ready to order here"
+            message="Request the medicine and a pharmacist checks availability and price for you."
           />
         )}
 
-        {state.kind === "ready" && state.products.length > 0 && (
+        {state.kind === "ready" && state.products.filter(buyable).length > 0 && (
           <div className="mt-5">
             <SectionLabel>
-              {state.products.length} product{state.products.length !== 1 ? "s" : ""}
+              {state.products.filter(buyable).length} ready to order
             </SectionLabel>
             <StaggerList className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-              {state.products.map((p) => (
+              {state.products.filter(buyable).map((p) => (
                 <StaggerItem key={p.id}>
                   <ProductCard product={p} added={addedIds.has(p.id)} onAdd={handleAdd} />
                 </StaggerItem>
@@ -172,6 +187,25 @@ function ShopPageContent() {
         )}
       </div>
     </AppShell>
+  );
+}
+
+function RequestBanner({ hidden, searching, query }: { hidden: number; searching: boolean; query: string }) {
+  const href = query ? `/request?q=${encodeURIComponent(query)}` : "/request";
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-white/8 bg-white/[0.04] px-4 py-3 text-[13px] text-[#b1bdb0]">
+      <span>
+        {searching && hidden > 0
+          ? `${hidden} more match${hidden === 1 ? "es" : ""} your search but ${hidden === 1 ? "is" : "are"} not in stock or priced yet.`
+          : "Can't find your medicine?"}
+      </span>
+      <Link href={href} className={`font-semibold text-emerald-400 hover:underline ${FOCUS}`}>
+        Request a medicine
+      </Link>
+      <a href={whatsappLink(query ? `Hello Peaceway, do you have ${query}?` : undefined)} target="_blank" rel="noreferrer noopener" className={`font-semibold text-emerald-400 hover:underline ${FOCUS}`}>
+        Ask on WhatsApp
+      </a>
+    </div>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { isNotFound } from "@/lib/api";
@@ -53,6 +53,7 @@ function stepIndex(status: string) {
 export default function OrderDetailPage() {
   const params = useParams();
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = params?.id as string;
   const justPlaced = searchParams?.get("placed") === "1";
 
@@ -67,14 +68,19 @@ export default function OrderDetailPage() {
 
   useEffect(() => {
     if (!id) return;
+    // One order view: /order/<code> (works for guests and signed-in customers, and
+    // carries payment, receipt upload and pickup details). This route forwards there.
     getOrder(id)
-      .then(setOrder)
+      .then((o) => {
+        setOrder(o);
+        router.replace(`/order/${o.code}${justPlaced ? "?placed=1" : ""}`);
+      })
       .catch((e) => {
         if (isNotFound(e)) setOrder(null);
         else setFailed(true);
       })
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, router, justPlaced]);
 
   if (loading) return <AppShell><Spinner /></AppShell>;
 
@@ -122,7 +128,7 @@ export default function OrderDetailPage() {
             <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
             <div>
               <p className="text-[13px] font-semibold text-emerald-400">Order placed!</p>
-              <p className="text-[11px] text-white/50">We&apos;ll send you a Telegram message with next steps.</p>
+              <p className="text-[11px] text-white/50">The shop has it now and will confirm it shortly.</p>
             </div>
           </div>
         )}
