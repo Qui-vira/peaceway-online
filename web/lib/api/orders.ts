@@ -12,6 +12,12 @@ export interface Order {
   id: string;
   code: string;
   status: string;
+  fulfilment?: "DELIVERY" | "PICKUP";
+  payment_method?: string | null;
+  /** Only on responses to the browser that placed / owns the order. */
+  access_token?: string | null;
+  /** Pay online link (bigquivdigitals.com Flutterwave flow), while unpaid. */
+  pay_url?: string | null;
   fulfillment_status?: string | null;
   customer_facing_status?: string | null;
   delivery_status: string;
@@ -35,8 +41,39 @@ export async function createOrder(body: {
   delivery_area?: string;
   delivery_note?: string;
   payment_method?: string;
+  fulfilment?: "DELIVERY" | "PICKUP";
+  full_name?: string;
+  phone?: string;
+  email?: string;
+  heard_about?: string;
+  attribution?: Record<string, string>;
 }): Promise<Order> {
   return apiFetch<Order>("/orders", { method: "POST", body: JSON.stringify(body) });
+}
+
+export type BankAccount = { bank: string; name: string; number: string };
+
+export async function getPaymentOptions(): Promise<{ bank_accounts: BankAccount[]; online_available: boolean }> {
+  return apiFetch("/payment-options");
+}
+
+export async function getOrderByCode(code: string, token?: string): Promise<Order> {
+  const qs = token ? `?t=${encodeURIComponent(token)}` : "";
+  return apiFetch<Order>(`/orders/code/${encodeURIComponent(code)}${qs}`);
+}
+
+export async function uploadPaymentProof(
+  code: string,
+  body: { t?: string; file_b64: string; content_type: string; filename: string }
+): Promise<Order> {
+  return apiFetch<Order>(`/orders/code/${encodeURIComponent(code)}/proof`, { method: "POST", body: JSON.stringify(body) });
+}
+
+export async function checkOnlinePayment(code: string, token?: string): Promise<Order> {
+  return apiFetch<Order>(`/orders/code/${encodeURIComponent(code)}/check-payment`, {
+    method: "POST",
+    body: JSON.stringify({ t: token }),
+  });
 }
 
 export async function listOrders(): Promise<Order[]> {

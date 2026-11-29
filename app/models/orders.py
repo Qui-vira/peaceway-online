@@ -228,6 +228,17 @@ class Order(Base, TimestampMixin):
     followup_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     followup_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+    # Website orders (migration b7e2c9d41f60).
+    # DELIVERY or PICKUP (collect at the shop, no delivery fee).
+    fulfilment: Mapped[str] = mapped_column(String(20), default="DELIVERY", server_default="DELIVERY", nullable=False)
+    # Random secret that lets the browser that placed the order (signed in or guest) open its
+    # order page and upload a payment proof. Never shown to staff, never in a URL we send out.
+    access_token: Mapped[str | None] = mapped_column(String(64), index=True)
+    # Marketing attribution captured on landing: utm_source/medium/campaign/content/term,
+    # landing path, referrer host. Plus the customer's own answer at checkout.
+    attribution: Mapped[dict | None] = mapped_column(JSONB)
+    heard_about: Mapped[str | None] = mapped_column(String(120))
+
     customer: Mapped[Customer] = relationship(back_populates="orders")
     items: Mapped[list["OrderItem"]] = relationship(
         back_populates="order", cascade="all, delete-orphan", lazy="selectin"

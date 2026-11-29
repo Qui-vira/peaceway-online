@@ -176,7 +176,7 @@ export default function CartPage() {
                   step earlier, because this is where the decision is made. */}
               <div className="pw-tile space-y-1.5 px-4 py-3.5">
                 <p className="text-[13px] font-semibold text-white">
-                  Dispensed by a licensed pharmacy
+                  Checked by a registered pharmacist
                 </p>
                 <p className="text-[13px] leading-relaxed text-[#b1bdb0]">
                   {siteConfig.address}. We verify stock and check your order

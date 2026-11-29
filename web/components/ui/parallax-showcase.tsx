@@ -15,7 +15,7 @@ import { media } from "@/lib/media";
  */
 export function ParallaxShowcase({
   eyebrow = "Peaceway Online",
-  title = "A licensed pharmacy, online.",
+  title = "Your online pharmacy in Lagos.",
   body = "NAFDAC-registered medicine from traceable suppliers. Every order is reviewed by a registered pharmacist before it is dispensed.",
   imageSrc = media.pharmacyPhoto,
 }: {

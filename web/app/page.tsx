@@ -12,15 +12,18 @@ import {
 } from "@/components/ui/text-fx";
 import {
   Camera,
+  Clock,
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   Send,
   SendHorizontal,
   Users
 } from "lucide-react";
 import { media } from "@/lib/media";
 import { compliance, siteConfig } from "@/lib/constants";
+import { shopConfig, telLink, whatsappLink } from "@/lib/shop-config";
 import { RegulatoryNotice } from "@/components/brand/regulatory-notice";
 
 type IconBadgeProps = {
@@ -91,7 +94,7 @@ export default function Page(): JSX.Element {
                 <div className="pc">
                   <div className="ic-r">!</div>
                   <div className="cn2">Counterfeit and substandard medicines</div>
-                  <div className="cd">Without a licensed pharmacy you cannot verify the source, quality, or safety of what you are buying.</div>
+                  <div className="cd">Without a pharmacist you cannot verify the source, quality, or safety of what you are buying.</div>
                 </div>
                 <div className="pc">
                   <div className="ic-r">!</div>
@@ -114,7 +117,7 @@ export default function Page(): JSX.Element {
               <SplitText as="h2" effect="lines" className="shead" text={"Dispensing, with a pharmacist\non every order."} />
               <div className="g3" style={{ marginTop: "8px" }}>
                 <div className="gc"><div className="ic-g">+</div><div className="cn2">Pharmacist Review On Every Order</div><div className="cd">A registered pharmacist checks each order before it is dispensed. Stock is confirmed before you pay.</div></div>
-                <div className="gc"><div className="ic-g">+</div><div className="cn2">NAFDAC-Registered Medicine</div><div className="cd">Registration is checked before an item is listed. Sourced through licensed distributors only.</div></div>
+                <div className="gc"><div className="ic-g">+</div><div className="cn2">NAFDAC-Registered Medicine</div><div className="cd">Registration is checked before an item is listed. Sourced through registered distributors only.</div></div>
                 <div className="gc"><div className="ic-g">+</div><div className="cn2">Product Availability Check</div><div className="cd">We verify stock before confirming your order. No surprises, no delays on unavailable items.</div></div>
                 <div className="gc"><div className="ic-g">+</div><div className="cn2">Prescription Handling</div><div className="cd">Prescriptions are reviewed by our Superintendent Pharmacist. Prescription-only medicine is not supplied without one.</div></div>
                 <div className="gc"><div className="ic-g">+</div><div className="cn2">Clear Pricing</div><div className="cd">The price shown is the price charged. Delivery, where it applies, is itemised before you pay.</div></div>
@@ -233,9 +236,9 @@ export default function Page(): JSX.Element {
                       where the medicine came from. Delivery areas still exist -
                       priced per zone at checkout, which is where a fulfilment
                       detail belongs. */}
-                  <SplitText as="h2" effect="lines" className="shead" text={"Traceable to a\nlicensed supplier."} />
+                  <SplitText as="h2" effect="lines" className="shead" text={"Traceable to a\nregistered supplier."} />
                   <p style={{ fontSize: 15, color: "var(--m)", lineHeight: 1.7, maxWidth: 420, marginBottom: 32 }}>Counterfeit and substandard medicine circulates in Nigeria. The defence against it is not a promise. It is a supply chain you can name.</p>
-                  <div className="titem"><div className="tdot"><div className="tdi" /></div><div><div className="tt">Licensed distributors only</div><div className="tb">Stock is bought through licensed distribution channels, never open markets.</div></div></div>
+                  <div className="titem"><div className="tdot"><div className="tdi" /></div><div><div className="tt">Registered distributors only</div><div className="tb">Stock is bought through registered distribution channels, never open markets.</div></div></div>
                   <div className="titem"><div className="tdot"><div className="tdi" /></div><div><div className="tt">NAFDAC registration checked</div><div className="tb">Registration is verified before an item is listed for sale.</div></div></div>
                   <div className="titem"><div className="tdot"><div className="tdi" /></div><div><div className="tt">Batch and expiry recorded</div><div className="tb">Held against the dispensing record for every order.</div></div></div>
                   <div className="titem" style={{ borderBottom: "none" }}><div className="tdot"><div className="tdi" /></div><div><div className="tt">Pharmacist sign-off</div><div className="tb">Nothing leaves the dispensary without a pharmacist check.</div></div></div>
@@ -298,7 +301,7 @@ export default function Page(): JSX.Element {
                 <div>
                   <h2 className="shead"><ScrambleText text="Talk to Peaceway." /></h2>
                   <p style={{ fontSize: 15, color: "var(--m)", maxWidth: 380, lineHeight: 1.75, marginBottom: 16 }}>A registered premises with a Superintendent Pharmacist on record. Reach us through any of the channels below.</p>
-                  <p style={{ fontSize: 13, color: "var(--m2)", maxWidth: 360, lineHeight: 1.65 }}>For orders, use the web app or the Telegram bot. For general inquiries or pharmacist questions, any channel works.</p>
+                  <p style={{ fontSize: 13, color: "var(--m2)", maxWidth: 360, lineHeight: 1.65 }}>Order on the website, on WhatsApp or on the Telegram bot. For pharmacist questions, any channel works.</p>
                 </div>
                 <div className="ctcard">
                   <div className="ctitem"><div className="ctico"><Mail size={18} strokeWidth={2} /></div><div><div className="ctlb">Email</div><div className="ctva">{siteConfig.email}</div></div></div>
@@ -306,7 +309,9 @@ export default function Page(): JSX.Element {
                   <div className="ctitem"><div className="ctico"><Send size={18} strokeWidth={2} /></div><div><div className="ctlb">Telegram Channel</div><a className="ctva" href={siteConfig.telegramChannelUrl} target="_blank" rel="noreferrer noopener" style={{ color: "var(--t)" }}>t.me/peacewayonline</a></div></div>
                   <div className="ctitem"><div className="ctico"><MapPin size={18} strokeWidth={2} /></div><div><div className="ctlb">Registered premises</div><div className="ctva">{siteConfig.address}</div></div></div>
                   <div className="ctitem"><div className="ctico"><Camera size={18} strokeWidth={2} /></div><div><div className="ctlb">Instagram</div><a className="ctva" href={siteConfig.instagramUrl} target="_blank" rel="noreferrer noopener" style={{ color: "var(--t)" }}>@peacewayonline</a></div></div>
-                  <div className="ctitem"><div className="ctico"><MessageCircle size={18} strokeWidth={2} /></div><div><div className="ctlb">WhatsApp</div><div className="ctva" style={{ color: "var(--m2)" }}>[Placeholder - to be added]</div></div></div>
+                  <div className="ctitem"><div className="ctico"><MessageCircle size={18} strokeWidth={2} /></div><div><div className="ctlb">WhatsApp</div><a className="ctva" href={whatsappLink()} target="_blank" rel="noreferrer noopener" style={{ color: "var(--t)" }}>{shopConfig.primaryPhone.display}</a></div></div>
+                  <div className="ctitem"><div className="ctico"><Phone size={18} strokeWidth={2} /></div><div><div className="ctlb">Call</div><a className="ctva" href={telLink(shopConfig.primaryPhone)} style={{ color: "var(--t)" }}>{shopConfig.primaryPhone.display}</a>{" · "}<a className="ctva" href={telLink(shopConfig.secondaryPhone)} style={{ color: "var(--t)" }}>{shopConfig.secondaryPhone.display}</a></div></div>
+                  <div className="ctitem"><div className="ctico"><Clock size={18} strokeWidth={2} /></div><div><div className="ctlb">Opening hours</div><div className="ctva">{shopConfig.openingHours}</div></div></div>
                 </div>
               </div>
             </div>
@@ -342,7 +347,7 @@ export default function Page(): JSX.Element {
                 {/* Not links until there is somewhere to link to. As anchors
                     with href="#" they were keyboard-focusable, announced as
                     links, and went nowhere. */}
-                <span className="fsi fsi-soon" aria-label="WhatsApp — coming soon" role="img"><MessageCircle size={16} strokeWidth={2} /></span>
+                <a className="fsi" href={whatsappLink()} target="_blank" rel="noreferrer noopener" aria-label="WhatsApp"><MessageCircle size={16} strokeWidth={2} /></a>
                 <span className="fsi fsi-soon" aria-label="Facebook — coming soon" role="img"><Users size={16} strokeWidth={2} /></span>
               </div>
             </div>
@@ -351,8 +356,8 @@ export default function Page(): JSX.Element {
               <a className="fl" href={siteConfig.telegramBotUrl} target="_blank" rel="noreferrer noopener">OTC Medicine Delivery</a>
               <a className="fl" href="/shop">Shop Medicines</a>
               <a className="fl" href="/request">Check Availability</a>
-              <a className="fl" href={siteConfig.telegramBotUrl} target="_blank" rel="noreferrer noopener">Ask a Pharmacist</a>
-              <a className="fl" href="#s7">Delivery Areas</a>
+              <a className="fl" href="/ask-pharmacist">Ask a Pharmacist</a>
+              <a className="fl" href="/delivery">Delivery Areas</a>
               <a className="fl" href="#s5">How It Works</a>
               <a className="fl" href="#s4">Prescription Review</a>
             </div>
@@ -361,7 +366,8 @@ export default function Page(): JSX.Element {
               <a className="fl" href={siteConfig.telegramBotUrl} target="_blank" rel="noreferrer noopener">Telegram Bot</a>
               <a className="fl" href={siteConfig.telegramChannelUrl} target="_blank" rel="noreferrer noopener">Telegram Channel</a>
               <a className="fl" href={siteConfig.instagramUrl} target="_blank" rel="noreferrer noopener">Instagram</a>
-              <span className="fl fl-soon">WhatsApp<span className="soon-tag">Soon</span></span>
+              <a className="fl" href={whatsappLink()} target="_blank" rel="noreferrer noopener">WhatsApp</a>
+              <a className="fl" href={telLink(shopConfig.primaryPhone)}>Call {shopConfig.primaryPhone.display}</a>
               <span className="fl fl-soon">Facebook<span className="soon-tag">Soon</span></span>
             </div>
             <div>
@@ -371,9 +377,9 @@ export default function Page(): JSX.Element {
                   service. Marked pending with the same affordance the social
                   links already use, so nothing dead is clickable and nothing
                   false is claimed, until the real pages exist. */}
-              <span className="fl fl-soon">Privacy Policy<span className="soon-tag">Soon</span></span>
-              <span className="fl fl-soon">Terms &amp; Conditions<span className="soon-tag">Soon</span></span>
-              <span className="fl fl-soon">Refund &amp; Delivery Policy<span className="soon-tag">Soon</span></span>
+              <a className="fl" href="/privacy">Privacy Policy</a>
+              <a className="fl" href="/terms">Terms &amp; Conditions</a>
+              <a className="fl" href="/refund">Refund &amp; Delivery Policy</a>
               <a className="fl" href="#s4">About Peaceway</a>
             </div>
           </div>

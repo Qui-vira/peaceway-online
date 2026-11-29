@@ -5,7 +5,8 @@ development without a public URL, run ``python -m app.run_polling`` instead.
 """
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -70,9 +71,29 @@ async def lifespan(app: FastAPI):
     else:
         log.warning("no_webhook_base_url", note="Set a webhook or use run_polling for local dev.")
 
+    # Safety net for "Pay online": confirm website orders whose customer paid on
+    # bigquivdigitals.com but never came back to the order page. Runs here as well as in
+    # the worker because the worker service is not deployed (Railway shows no live
+    # worker since July 2026). Safe on several instances: each order is confirmed under
+    # a row lock, so a second run finds it already paid.
+    async def _online_payment_loop() -> None:
+        from app.scheduler.jobs import check_online_payments
+
+        while True:
+            await asyncio.sleep(180)
+            try:
+                await check_online_payments(bot)
+            except Exception as exc:  # noqa: BLE001
+                log.error("online_payment_loop_failed", error=str(exc))
+
+    pay_task = asyncio.create_task(_online_payment_loop())
+
     try:
         yield
     finally:
+        pay_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await pay_task
         await bot.session.close()
 
 

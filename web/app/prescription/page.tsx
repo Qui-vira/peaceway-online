@@ -173,7 +173,7 @@ export default function PrescriptionPage() {
         <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/8 px-3.5 py-2.5">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
           <p className="text-[11px] leading-relaxed text-amber-300/80">
-            Prescription-only medicines are dispensed solely against a valid prescription from a licensed healthcare provider in Nigeria. Our Superintendent Pharmacist reviews every prescription before dispensing.
+            Prescription-only medicines are dispensed solely against a valid prescription from a registered healthcare provider in Nigeria. Our Superintendent Pharmacist reviews every prescription before dispensing.
           </p>
         </div>
 

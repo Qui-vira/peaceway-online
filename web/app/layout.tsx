@@ -6,6 +6,9 @@ import { AppLoader, LOADER_SCOPE } from "@/components/brand/app-loader";
 import { MotionEffects } from "@/components/providers/motion-effects";
 import { PwaRegister } from "@/components/providers/pwa-register";
 import { ReferralCapture } from "@/components/providers/referral-capture";
+import { AttributionCapture } from "@/components/providers/attribution-capture";
+import { MetaPixel } from "@/components/providers/meta-pixel";
+import { ContactFab } from "@/components/app/contact-fab";
 import "@/app/globals.css";
 import { siteConfig } from "@/lib/constants";
 
@@ -117,12 +120,16 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
             }}
           />
         ) : null}
+        {/* Loads only when META_PIXEL_ID is set on Vercel. */}
+        <MetaPixel />
       </head>
       <body>
         <PwaRegister />
         <MotionEffects />
         {/* Records a `?ref=` code wherever a referral link happens to land. */}
         <ReferralCapture />
+        {/* Records utm_* tags on arrival, saved on the order at checkout. */}
+        <AttributionCapture />
         {/* App-open loader. Lives in the layout, not the template: a layout
             persists across client-side navigation, so this mounts once per real
             page load rather than re-firing on every route change. Client-only
@@ -130,6 +137,8 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
             renders without it, and the page behind has already painted. */}
         <AppLoader />
         {children}
+        {/* WhatsApp + Call, on every page. Numbers live in lib/shop-config.ts. */}
+        <ContactFab />
       </body>
     </html>
   );

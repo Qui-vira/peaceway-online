@@ -77,7 +77,7 @@ export default function ReferralPage() {
       try {
         await navigator.share({
           title: "Peaceway Online",
-          text: `Peaceway Online, a licensed Nigerian pharmacy. Use my code ${code}.`,
+          text: `Peaceway Online, an online pharmacy in Lagos. Use my code ${code}.`,
           url: referralLink,
         });
       } catch {

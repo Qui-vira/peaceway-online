@@ -341,7 +341,7 @@ function StartPageContent() {
           <PeacewayMark />
           <div>
             <p className="font-syne text-lg font-bold text-white">Peaceway Online</p>
-            <p className="text-xs text-[#b1bdb0]">Licensed pharmacy · Nigeria</p>
+            <p className="text-xs text-[#b1bdb0]">Online pharmacy · Lagos</p>
           </div>
         </div>
 

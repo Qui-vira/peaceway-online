@@ -55,6 +55,12 @@ def start_scheduler() -> None:
         )
         log.info("followup_dispatcher_started")
 
+    if not scheduler.get_job("online_payment_check"):
+        scheduler.add_job(
+            check_online_payments, "interval", minutes=3,
+            id="online_payment_check", max_instances=1, coalesce=True,
+        )
+
     # Staff checklist + meeting tracker (Africa/Lagos local clock). Cron so the
     # times track the pharmacy's day regardless of the server's UTC offset.
     if not scheduler.get_job("checklist_morning"):
@@ -428,3 +434,50 @@ async def checklist_sunday_prep() -> None:
     finally:
         await bot.session.close()
     log.info("sunday_prep_sent", pas=len(pa_ids), sent=sent)
+
+
+async def check_online_payments(bot=None) -> None:
+    """Every 3 min: confirm website orders paid online whose customer never came back.
+
+    Asks the bigquivdigitals.com status route about each unpaid "Pay online" order from
+    the last 3 days (app/services/online_payment.py) and marks it paid only when the
+    amount covers the order total. The order page runs the same check on return; this is
+    the safety net for a closed tab.
+    """
+    from datetime import timedelta
+
+    from app.bot.dispatcher import build_bot
+    from app.core.db import get_session
+    from app.models import Order, PaymentMethod
+    from app.services.online_payment import PAYABLE, check_and_apply
+    from app.services.web_alerts import alert_online_payment_confirmed
+
+    since = datetime.now(timezone.utc) - timedelta(days=3)
+    async with get_session() as session:
+        orders = (
+            await session.execute(
+                select(Order)
+                .where(
+                    Order.payment_method == PaymentMethod.FLUTTERWAVE,
+                    Order.status.in_(PAYABLE),
+                    Order.created_at >= since,
+                )
+                .limit(50)
+            )
+        ).scalars().all()
+        confirmed = []
+        for order in orders:
+            newly, amount, blocked = await check_and_apply(session, order)
+            if newly:
+                confirmed.append((order.id, amount, blocked))
+    if not confirmed:
+        return
+    own_bot = bot is None
+    bot = bot or build_bot()
+    try:
+        for order_id, amount, blocked in confirmed:
+            await alert_online_payment_confirmed(bot, order_id, amount, blocked)
+    finally:
+        if own_bot:
+            await bot.session.close()
+    log.info("online_payments_confirmed", count=len(confirmed))
