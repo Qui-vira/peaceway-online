@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 from pydantic import BaseModel, field_validator
 from sqlalchemy import select
 
@@ -65,15 +65,32 @@ def _question_out(q: PharmacistQuestion) -> QuestionOut:
 @router.post("/ask", status_code=status.HTTP_201_CREATED)
 async def ask_question(
     body: AskBody,
+    request: Request,
+    background: BackgroundTasks,
     customer: CurrentCustomer,
     db: DbSession,
 ) -> QuestionOut:
-    """Submit a question to the pharmacist inbox."""
+    """Submit a question to the pharmacist inbox, and alert the pharmacists on Telegram now."""
     q = PharmacistQuestion(customer_id=customer.id, question=body.question)
     db.add(q)
     await db.flush()
     db.add(PharmacistMessage(question_id=q.id, sender="customer", body=body.question))
-    return _question_out(q)
+    out = _question_out(q)
+
+    bot = getattr(request.app.state, "bot", None)
+    if bot is not None:
+        from html import escape
+
+        from app.services.web_alerts import PHARMACISTS, send_staff_text
+
+        text = (
+            "💬 <b>New pharmacist question (website)</b>\n"
+            f"From: {escape(customer.full_name or 'customer')} · {escape(customer.phone or '-')}\n\n"
+            f"{escape(body.question[:1500])}\n\n"
+            "Reply in the bot: Pharmacist Inbox."
+        )
+        background.add_task(send_staff_text, bot, PHARMACISTS, text)
+    return out
 
 
 @router.get("/ask")

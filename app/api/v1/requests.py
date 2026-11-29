@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 from pydantic import BaseModel, field_validator
 from sqlalchemy import select
 
@@ -12,6 +12,7 @@ from app.api.deps import CurrentCustomer, DbSession
 from app.models import ProductRequest, ProductRequestMessage
 from app.models.ops import ProductRequestStatus, RequestUrgency
 from app.services.product_requests import add_message
+from app.services.web_customers import get_delivery_area
 
 router = APIRouter(tags=["requests"])
 
@@ -97,6 +98,8 @@ def _request_out(r: ProductRequest) -> RequestOut:
 @router.post("/requests", status_code=status.HTTP_201_CREATED)
 async def create_request(
     body: CreateRequestBody,
+    request: Request,
+    background: BackgroundTasks,
     customer: CurrentCustomer,
     db: DbSession,
 ) -> RequestOut:
@@ -111,7 +114,7 @@ async def create_request(
         note=body.note or None,
         customer_phone=customer.phone,
         customer_email=customer.email,
-        delivery_area=customer.delivery_area,
+        delivery_area=get_delivery_area(customer),
         is_medicine=True,
         status=ProductRequestStatus.NEW.value,
     )
@@ -121,7 +124,26 @@ async def create_request(
     if body.note:
         await add_message(db, req, sender_type="customer", body=body.note)
 
-    return _request_out(req)
+    out = _request_out(req)
+    bot = getattr(request.app.state, "bot", None)
+    if bot is not None:
+        from html import escape
+
+        from app.core import rbac
+        from app.services.web_alerts import send_staff_text
+
+        details = " · ".join(
+            escape(x) for x in (body.strength, body.form, body.quantity, body.urgency) if x
+        )
+        text = (
+            "🔎 <b>Medicine request (website)</b>\n"
+            f"<b>{escape(body.product_name)}</b>" + (f"\n{details}" if details else "") + "\n"
+            f"From: {escape(customer.full_name or 'customer')} · {escape(customer.phone or '-')}"
+            + (f"\nNote: {escape(body.note[:800])}" if body.note else "")
+            + "\n\nOpen in the bot: Product Requests."
+        )
+        background.add_task(send_staff_text, bot, {rbac.SALES_SUPPORT, rbac.LEAD_PHARMACIST, rbac.PHARMACIST_ADMIN}, text)
+    return out
 
 
 @router.get("/requests")
