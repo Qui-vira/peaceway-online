@@ -58,6 +58,14 @@ class Settings(BaseSettings):
     flutterwave_public_key: str = ""
     flutterwave_webhook_hash: str = ""
 
+    # "Pay online" for website orders runs on the owner's existing Flutterwave account at
+    # bigquivdigitals.com (owner, 29 Nov 2026), so no payment key lives in this project.
+    # The customer is sent to ONLINE_PAY_URL; Peaceway then asks ONLINE_PAY_STATUS_URL whether
+    # the order ref was paid, and marks it paid only if the amount covers the order total.
+    # Set ONLINE_PAY_URL to an empty string to switch "Pay online" off.
+    online_pay_url: str = "https://bigquivdigitals.com/pay/peaceway"
+    online_pay_status_url: str = "https://bigquivdigitals.com/api/payment/peaceway/status"
+
     # Role IDs (raw comma-separated strings from env)
     owner_telegram_ids: str = ""
     pharmacist_telegram_ids: str = ""
